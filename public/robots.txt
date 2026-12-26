@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /terms_and_conditions.html
 Disallow: /terms_and_conditions-pl.html
+Disallow: /terms_and_conditions-es.html
 
 Sitemap: https://teidepermit.eu/sitemap.xml

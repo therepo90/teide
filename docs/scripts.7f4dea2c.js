@@ -190,18 +190,7 @@ observer.observe(satisfiedContainer);
 function openTripModal(trip, lang) {
   //console.log({a:this, arguments})
   console.log('opening modal' + trip);
-  if (trip === 'teide' && lang === 'en') {
-    document.getElementById('modal_teide_en').getElementsByClassName('modal-checkbox')[0].checked = true;
-  }
-  if (trip === 'teide' && lang === 'pl') {
-    document.getElementById('modal_teide_pl').getElementsByClassName('modal-checkbox')[0].checked = true;
-  }
-  if (trip === 'camino' && lang === 'en') {
-    document.getElementById('modal_camino_en').getElementsByClassName('modal-checkbox')[0].checked = true;
-  }
-  if (trip === 'camino' && lang === 'pl') {
-    document.getElementById('modal_camino_pl').getElementsByClassName('modal-checkbox')[0].checked = true;
-  }
+  document.getElementById(`modal_${trip}_${lang}`).getElementsByClassName('modal-checkbox')[0].checked = true;
 }
 console.log({
   config: _cfg.config
@@ -237,7 +226,7 @@ function initModalStuff(btnId, modalId, target, lang) {
     const formData = new FormData(form);
     // check if form is valid
     if (!form.checkValidity()) {
-      alert('Please fill out all fields');
+      alert(lang === 'es' ? 'Rellena todos los campos' : 'Please fill out all fields');
       return;
     }
 
@@ -276,7 +265,7 @@ function initModalStuff(btnId, modalId, target, lang) {
       }
     } catch (error) {
       console.error('Error submitting form:', error);
-      alert('An error occurred while submitting the form.');
+      alert(lang === 'es' ? 'No se pudo enviar el formulario. Inténtalo de nuevo.' : 'An error occurred while submitting the form.');
     }
   });
 }

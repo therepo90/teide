@@ -3868,7 +3868,7 @@ h2 {
   padding-bottom: 12px;
 }
 .card__image {
-  background: url('teide5.88328ace.jpeg') no-repeat;
+  background: url('teide-card.71928dbf.jpg') no-repeat;
   /*background-position: 0px 0px ;*/
   background-size: cover;
   height: 170px;
@@ -3877,11 +3877,11 @@ h2 {
   border-radius: 10px 10px 0 0;
 }
 .card__image.masca {
-  background: url('masca5.41d789b3.jpeg') no-repeat;
+  background: url('masca-card.d2b20c44.jpg') no-repeat;
   background-size: cover;
 }
 .card__image.camino {
-  background: url('camino.9a124e68.png') no-repeat;
+  background: url('camino-card.a93108b9.jpg') no-repeat;
   background-size: cover;
 }
 .card__title {
@@ -4032,6 +4032,17 @@ h2 {
   color: gray;
   padding: 4px 4px;
   display: inline-block;
+}
+.permit-guide h2 {
+  font-size: 22px;
+  margin: 10px 0;
+}
+.permit-guide h3 {
+  font-size: 17px;
+  margin: 16px 0 4px;
+}
+.permit-guide p {
+  margin: 0;
 }
 body {
   font-size: 16px;

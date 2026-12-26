@@ -7,19 +7,31 @@
 
     <url>
         <loc>https://teidepermit.eu/</loc>
-        <lastmod>2026-02-01T00:00:00+00:00</lastmod>
+        <lastmod>2026-12-26T00:00:00+00:00</lastmod>
         <priority>1.00</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://teidepermit.eu/" />
         <xhtml:link rel="alternate" hreflang="pl" href="https://teidepermit.eu/pl/" />
+        <xhtml:link rel="alternate" hreflang="es" href="https://teidepermit.eu/es/" />
         <xhtml:link rel="alternate" hreflang="x-default" href="https://teidepermit.eu/" />
     </url>
 
     <url>
         <loc>https://teidepermit.eu/pl/</loc>
-        <lastmod>2026-02-01T00:00:00+00:00</lastmod>
+        <lastmod>2026-12-26T00:00:00+00:00</lastmod>
         <priority>1.00</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://teidepermit.eu/" />
         <xhtml:link rel="alternate" hreflang="pl" href="https://teidepermit.eu/pl/" />
+        <xhtml:link rel="alternate" hreflang="es" href="https://teidepermit.eu/es/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://teidepermit.eu/" />
+    </url>
+
+    <url>
+        <loc>https://teidepermit.eu/es/</loc>
+        <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+        <priority>1.00</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://teidepermit.eu/" />
+        <xhtml:link rel="alternate" hreflang="pl" href="https://teidepermit.eu/pl/" />
+        <xhtml:link rel="alternate" hreflang="es" href="https://teidepermit.eu/es/" />
         <xhtml:link rel="alternate" hreflang="x-default" href="https://teidepermit.eu/" />
     </url>
 

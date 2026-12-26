@@ -2,6 +2,23 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com), newest first.
 
+## 2026-12-26 – feat: Spanish version and permit guide
+
+### Added
+
+- Spanish version of the page (`/es/`) and of the terms, with a Spanish flag in the language switch.
+- "How to get a Teide summit permit" on all three pages: where, when and for how much, and what to do when it is sold out.
+
+### Changed
+
+- Shorter titles, headings and descriptions that start with what people search for.
+- Lighter pictures on the cards, so the page loads faster.
+
+### Fixed
+
+- The number of spots per day (up to 300, not 200) and the period the app checks (about 8 weeks for Teide).
+- Links between the language versions lead straight to the right addresses; the Polish page no longer repeats its tags.
+
 ## 2026-12-26 – fix: right address of the Polish page for search engines
 
 ### Fixed
