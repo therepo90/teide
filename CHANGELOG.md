@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com), newest first.
 
+## 2026-12-26 – feat: questions and answers for ChatGPT and other search engines
+
+### Added
+
+- "What is TeidePermit?" on all three pages: what it does, the price, and that permits are booked on the official website.
+- The questions and answers of the guide as data (schema.org) for ChatGPT and other search engines, in each language. Until now the
+  data had other questions than the page, and the Polish page had none.
+
 ## 2026-12-26 – feat: Spanish version and permit guide
 
 ### Added
