@@ -123,7 +123,7 @@ parcelRequire = (function (modules, cache, entry, globalName) {
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.config = void 0;
+exports.config = exports.PURCHASES_ENABLED = void 0;
 // pro cfg
 
 const env = {
@@ -144,6 +144,9 @@ if ("production" === 'development') {
 } else {
   cfg = env.DEV;
 }
+
+// Purchases are off. To turn them on: true here and PAYMENTS_ENABLED=true in elteide-api.
+const PURCHASES_ENABLED = exports.PURCHASES_ENABLED = false;
 const config = exports.config = cfg;
 console.log('env', {
   env: "production",
@@ -195,7 +198,26 @@ function openTripModal(trip, lang) {
 console.log({
   config: _cfg.config
 });
+const purchasesDisabledText = {
+  en: 'Purchases are currently disabled.',
+  pl: 'Zakupy są obecnie wyłączone.',
+  es: 'Las compras están desactivadas por el momento.'
+};
+function disablePurchase(btnId, lang) {
+  const btn = document.getElementById(btnId);
+  btn.classList.add('disabled');
+  btn.setAttribute('aria-disabled', 'true');
+  btn.addEventListener('click', e => e.preventDefault());
+  const info = document.createElement('p');
+  info.className = 'purchases-disabled';
+  info.innerText = purchasesDisabledText[lang] || purchasesDisabledText.en;
+  btn.insertAdjacentElement('afterend', info);
+}
 function initModalStuff(btnId, modalId, target, lang) {
+  if (!_cfg.PURCHASES_ENABLED) {
+    disablePurchase(btnId, lang);
+    return;
+  }
   // Initialize Flatpickr for date fields
   document.getElementById(btnId).addEventListener('click', e => {
     e.preventDefault();

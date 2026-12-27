@@ -1,5 +1,5 @@
 // JavaScript do zwiększania licznika zadowolonych klientów, gdy element jest widoczny
-import {config} from "./cfg";
+import {config, PURCHASES_ENABLED} from "./cfg";
 
 let satisfiedCustomers = 0;
 const targetSatisfiedCustomers = 450;
@@ -39,7 +39,28 @@ function openTripModal (trip, lang) {
 }
 
 console.log({config})
+const purchasesDisabledText = {
+    en: 'Purchases are currently disabled.',
+    pl: 'Zakupy są obecnie wyłączone.',
+    es: 'Las compras están desactivadas por el momento.',
+};
+
+function disablePurchase(btnId, lang) {
+    const btn = document.getElementById(btnId);
+    btn.classList.add('disabled');
+    btn.setAttribute('aria-disabled', 'true');
+    btn.addEventListener('click', (e) => e.preventDefault());
+    const info = document.createElement('p');
+    info.className = 'purchases-disabled';
+    info.innerText = purchasesDisabledText[lang] || purchasesDisabledText.en;
+    btn.insertAdjacentElement('afterend', info);
+}
+
 function initModalStuff(btnId, modalId, target, lang) {
+    if (!PURCHASES_ENABLED) {
+        disablePurchase(btnId, lang);
+        return;
+    }
     // Initialize Flatpickr for date fields
     document.getElementById(btnId).addEventListener('click', (e) => {
         e.preventDefault();

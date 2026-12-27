@@ -2,6 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com), newest first.
 
+## 2026-12-27 – feat: purchases are disabled
+
+### Changed
+
+- Purchases are disabled: the buttons of Teide and Caminito del Rey are gray, with a note in the language of the page.
+  To turn them on: `PURCHASES_ENABLED` in `scripts/cfg.js` and `PAYMENTS_ENABLED=true` in elteide-api.
+
 ## 2026-12-26 – feat: questions and answers for ChatGPT and other search engines
 
 ### Added

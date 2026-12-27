@@ -21,5 +21,8 @@ if (process.env.NODE_ENV === 'development') {
     cfg = env.DEV;
 }
 
+// Purchases are off. To turn them on: true here and PAYMENTS_ENABLED=true in elteide-api.
+export const PURCHASES_ENABLED = false;
+
 export const config = cfg;
 console.log('env', {env: process.env.NODE_ENV, config});
