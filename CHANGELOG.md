@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com), newest first.
 
+## 2027-01-02 – feat: alerts start after the email is confirmed
+
+### Changed
+
+- After the form is sent, the page asks to click the link in the email; only then the alerts start.
+
 ## 2027-01-02 – feat: alerts are free
 
 ### Changed

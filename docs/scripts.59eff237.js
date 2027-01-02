@@ -197,19 +197,19 @@ console.log({
 });
 const formTexts = {
   en: {
-    done: 'Done! Your free alerts are on. We have sent you a confirmation email, check the spam folder too.',
+    done: 'Almost done! We have sent you an email. Click the link in it to turn on the free alerts. Check the spam folder too.',
     missing: 'Please fill out all fields',
     wrongDates: 'The start date is after the end date',
     failed: 'An error occurred while submitting the form.'
   },
   pl: {
-    done: 'Gotowe! Twoje darmowe powiadomienia są włączone. Wysłaliśmy email z potwierdzeniem, sprawdź też folder ze spamem.',
+    done: 'Prawie gotowe! Wysłaliśmy Ci email. Kliknij w nim link, aby włączyć darmowe powiadomienia. Sprawdź też folder ze spamem.',
     missing: 'Wypełnij wszystkie pola',
     wrongDates: 'Data początkowa jest późniejsza niż końcowa',
     failed: 'Nie udało się wysłać formularza. Spróbuj ponownie.'
   },
   es: {
-    done: '¡Listo! Tus avisos gratis están activados. Te hemos enviado un email de confirmación, mira también en la carpeta de spam.',
+    done: '¡Casi listo! Te hemos enviado un email en inglés. Haz clic en el enlace para activar los avisos gratis. Mira también en la carpeta de spam.',
     missing: 'Rellena todos los campos',
     wrongDates: 'La fecha inicial es posterior a la final',
     failed: 'No se pudo enviar el formulario. Inténtalo de nuevo.'
