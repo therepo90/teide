@@ -123,7 +123,7 @@ parcelRequire = (function (modules, cache, entry, globalName) {
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.config = exports.PURCHASES_ENABLED = void 0;
+exports.config = void 0;
 // pro cfg
 
 const env = {
@@ -144,9 +144,6 @@ if ("production" === 'development') {
 } else {
   cfg = env.DEV;
 }
-
-// Purchases are off. To turn them on: true here and PAYMENTS_ENABLED=true in elteide-api.
-const PURCHASES_ENABLED = exports.PURCHASES_ENABLED = false;
 const config = exports.config = cfg;
 console.log('env', {
   env: "production",
@@ -198,26 +195,37 @@ function openTripModal(trip, lang) {
 console.log({
   config: _cfg.config
 });
-const purchasesDisabledText = {
-  en: 'Purchases are currently disabled.',
-  pl: 'Zakupy są obecnie wyłączone.',
-  es: 'Las compras están desactivadas por el momento.'
+const formTexts = {
+  en: {
+    done: 'Done! Your free alerts are on. We have sent you a confirmation email, check the spam folder too.',
+    missing: 'Please fill out all fields',
+    wrongDates: 'The start date is after the end date',
+    failed: 'An error occurred while submitting the form.'
+  },
+  pl: {
+    done: 'Gotowe! Twoje darmowe powiadomienia są włączone. Wysłaliśmy email z potwierdzeniem, sprawdź też folder ze spamem.',
+    missing: 'Wypełnij wszystkie pola',
+    wrongDates: 'Data początkowa jest późniejsza niż końcowa',
+    failed: 'Nie udało się wysłać formularza. Spróbuj ponownie.'
+  },
+  es: {
+    done: '¡Listo! Tus avisos gratis están activados. Te hemos enviado un email de confirmación, mira también en la carpeta de spam.',
+    missing: 'Rellena todos los campos',
+    wrongDates: 'La fecha inicial es posterior a la final',
+    failed: 'No se pudo enviar el formulario. Inténtalo de nuevo.'
+  }
 };
-function disablePurchase(btnId, lang) {
-  const btn = document.getElementById(btnId);
-  btn.classList.add('disabled');
-  btn.setAttribute('aria-disabled', 'true');
-  btn.addEventListener('click', e => e.preventDefault());
+function showSignupDone(modal, submitBtn, text) {
   const info = document.createElement('p');
-  info.className = 'purchases-disabled';
-  info.innerText = purchasesDisabledText[lang] || purchasesDisabledText.en;
-  btn.insertAdjacentElement('afterend', info);
+  info.className = 'free-note';
+  info.setAttribute('role', 'status');
+  info.innerText = text;
+  modal.querySelector('section.content').replaceChildren(info);
+  submitBtn.remove();
+  modal.querySelector('footer .button').innerText = 'OK';
 }
 function initModalStuff(btnId, modalId, target, lang) {
-  if (!_cfg.PURCHASES_ENABLED) {
-    disablePurchase(btnId, lang);
-    return;
-  }
+  const texts = formTexts[lang];
   // Initialize Flatpickr for date fields
   document.getElementById(btnId).addEventListener('click', e => {
     e.preventDefault();
@@ -242,13 +250,24 @@ function initModalStuff(btnId, modalId, target, lang) {
   console.log({
     modal
   });
-  modal.getElementsByClassName('modal-payment-btn')[0].addEventListener('click', async e => {
+  const submitBtn = modal.getElementsByClassName('modal-submit-btn')[0];
+  let sending = false;
+  submitBtn.addEventListener('click', async e => {
     e.preventDefault(); // Prevent default form submission
+    if (sending) {
+      // a second click would sign up twice
+      return;
+    }
     const form = modal.getElementsByClassName('modalForm')[0];
     const formData = new FormData(form);
     // check if form is valid
-    if (!form.checkValidity()) {
-      alert(lang === 'es' ? 'Rellena todos los campos' : 'Please fill out all fields');
+    // flatpickr makes the dates read-only, and the browser does not check such fields
+    if (!form.checkValidity() || !startDate.value || !endDate.value) {
+      alert(texts.missing);
+      return;
+    }
+    if (startDate.value > endDate.value) {
+      alert(texts.wrongDates);
       return;
     }
 
@@ -257,6 +276,7 @@ function initModalStuff(btnId, modalId, target, lang) {
     //data.startDate = new Date(data.startDate);
     //data.endDate = new Date(data.endDate);
     const apiBase = _cfg.config.API;
+    sending = true;
     try {
       let targetUrl = `${apiBase}/api/teide-add`;
       switch (target) {
@@ -277,17 +297,18 @@ function initModalStuff(btnId, modalId, target, lang) {
         body: JSON.stringify(data)
       });
       if (response.ok) {
-        const resJson = await response.json();
-        window.location.href = resJson.url;
-        //e.target.reset(); // Reset form after successful submission
+        showSignupDone(modal, submitBtn, texts.done);
       } else {
-        // get error message
-        const errorRes = await response.json();
-        alert('Failed to submit the form: error: ' + errorRes.error);
+        // the limit of sign-ups answers with plain text, other errors with JSON
+        const body = await response.text();
+        console.error('Sign-up refused', response.status, body);
+        alert(texts.failed);
       }
     } catch (error) {
       console.error('Error submitting form:', error);
-      alert(lang === 'es' ? 'No se pudo enviar el formulario. Inténtalo de nuevo.' : 'An error occurred while submitting the form.');
+      alert(texts.failed);
+    } finally {
+      sending = false;
     }
   });
 }

@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com), newest first.
 
+## 2027-01-02 – feat: alerts are free
+
+### Changed
+
+- Alerts for Teide and Caminito del Rey are back and free, in all three languages. The form no longer asks for a currency or a payment;
+  after it is sent, the page confirms that the alerts are on. Masca stays on hold.
+- The page, its data for search engines and the terms say that the service is free. Refunds concern only earlier payments.
+
+### Removed
+
+- The `PURCHASES_ENABLED` switch: there is nothing to buy any more.
+
 ## 2026-12-27 – feat: purchases are disabled
 
 ### Changed
